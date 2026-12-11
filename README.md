@@ -40,3 +40,16 @@ Para probar con el teléfono real en tu red: `npx wrangler dev --ip 0.0.0.0` y a
 - `public/tv.html`, `public/tv.js` — vista de pantalla 16:9.
 - `public/control.html`, `public/control.js` — vista de control para el teléfono.
 - `public/common.js`, `public/base.css` — utilidades y estilos compartidos.
+
+## Despliegue automático (GitHub Actions)
+
+Cada `push` a `main` (o un lanzamiento manual desde la pestaña *Actions* → *Run workflow*) ejecuta `.github/workflows/deploy.yml`: instala dependencias, corre `npm test` si existe ese script y publica con `npx wrangler deploy`. En los pull requests solo se corren las pruebas, sin desplegar. Los despliegues no se solapan (`concurrency`).
+
+Usa dos secretos del repositorio: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`. Para crearlos o renovarlos, desde esta carpeta:
+
+```bash
+gh secret set CLOUDFLARE_API_TOKEN
+gh secret set CLOUDFLARE_ACCOUNT_ID
+```
+
+**Revocar o renovar el token:** en el panel de Cloudflare ve a *My Profile → API Tokens*, usa *Roll* (renovar) o *Delete* (revocar) sobre el token, y vuelve a ejecutar `gh secret set CLOUDFLARE_API_TOKEN` con el nuevo valor. Mientras no lo actualices, los despliegues fallarán.
