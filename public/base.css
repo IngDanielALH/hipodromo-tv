@@ -1,0 +1,46 @@
+/* Tote board de hipódromo de noche: pasto oscuro, arcilla de pista, latón en las marcas de 50 y 100. */
+:root {
+  --bg: #0c1a16;
+  --panel: #13271f;
+  --panel-2: #1a342a;
+  --line: #2b4a3d;
+  --ink: #f0ebdb;
+  --muted: #9bb2a4;
+  --brass: #e9b949;
+  --clay: #8d5b3b;
+  --turf: #1b4f37;
+  --go: #6fd19a;
+  --stop: #ec6a58;
+  --display: "Alfa Slab One", Georgia, serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--body); line-height: 1.4; -webkit-text-size-adjust: 100%; }
+p { margin: 0; }
+.logo { font-family: var(--display); color: var(--brass); line-height: 1; letter-spacing: .02em; }
+.rule { background:
+  repeating-linear-gradient(90deg, var(--brass) 0 2px, transparent 2px 20px) bottom / 100% 100% no-repeat,
+  repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 10px) bottom / 100% 50% no-repeat; opacity: .8; }
+.chip svg { width: 80%; height: 80%; display: block; }
+.chip { flex: none; border-radius: 50%; display: inline-grid; place-items: center; color: #0c1a16; font-family: var(--cond); font-weight: 700; border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--line); }
+
+.die { background: #f4efe0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); outline: 3px solid transparent; }
+.die i { display: block; border-radius: 50%; place-self: center; width: 70%; height: 70%; }
+.die i.p { background: #1b1b18; }
+.die.blank { background: var(--panel-2); box-shadow: none; }
+.die.hit { outline-color: var(--brass); }
+.die.adv { outline-color: var(--go); }
+.die.back { outline-color: var(--stop); }
+.die.dead { opacity: .4; }
+.die.shake { animation: wob .14s linear infinite alternate; }
+@keyframes wob { from { transform: rotate(-6deg) translateY(-2px); } to { transform: rotate(6deg) translateY(2px); } }
+
+.pill { display: inline-flex; align-items: center; gap: .4em; font-family: var(--cond); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; border-radius: 999px; border: 1px solid var(--line); padding: .15em .7em; color: var(--muted); }
+.pill::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--stop); }
+.pill.on { color: var(--ink); }
+.pill.on::before { background: var(--go); }
+
+@media (prefers-reduced-motion: reduce) { .die.shake { animation: none; } }
